@@ -14,7 +14,7 @@ import lombok.Data;
 public class Booking {
 	@Id
 	@GeneratedValue
-    private Long bookingId;
+    private Long id;
 
     @ManyToOne
     private Show show;

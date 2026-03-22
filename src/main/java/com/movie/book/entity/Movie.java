@@ -23,12 +23,11 @@ import lombok.ToString;
 public class Movie {
 	@Id
 	@GeneratedValue
-    private Long movieId;
+    private Long id;
     private String name;
     
     public Movie(String name) {
     	this.name=name;
     }
-   // @OneToMany(mappedBy = "movie", cascade = CascadeType.ALL)
-    //private List<Show> shows;
+   
 }

@@ -11,7 +11,7 @@ import lombok.Data;
 public class Seat {
 	@Id
 	@GeneratedValue
-    private Long seatID;
+    private Long id;
     private String seatNumber;
     private boolean booked;
 

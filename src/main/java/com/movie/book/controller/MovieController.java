@@ -18,7 +18,6 @@ import com.movie.book.entity.Booking;
 import com.movie.book.entity.Show;
 import com.movie.book.service.MovieService;
 
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 @RestController
@@ -38,7 +37,7 @@ public class MovieController {
     	List<Show> shows = movieService.searchMovieShows(movie, city, LocalDate.parse(date));
     	return shows.isEmpty()
                 ? ResponseEntity.status(HttpStatus.NO_CONTENT).build()
-                : ResponseEntity.status(HttpStatus.OK).build();     
+                : ResponseEntity.status(HttpStatus.OK).body(shows);    
     }
 
     @PostMapping("/book")

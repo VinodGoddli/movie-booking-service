@@ -16,7 +16,7 @@ import lombok.Data;
 public class Show {
 	@Id
 	@GeneratedValue
-    private Long showID;
+    private Long id;
     private LocalDate showDate;
     private LocalTime showTime;
 

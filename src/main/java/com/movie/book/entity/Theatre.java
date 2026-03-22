@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
 public class Theatre {
 	@Id
 	@GeneratedValue
-    private Long theatreId;
+    private Long id;
     private String name;
     private String city;
     
@@ -24,7 +24,4 @@ public class Theatre {
     	this.name=name;
     	this.city=city;
     }
-   // @OneToMany(mappedBy = "theatre", cascade = CascadeType.ALL)
-   // private List<Show> shows;
-
 }

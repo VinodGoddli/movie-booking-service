@@ -18,7 +18,6 @@ import com.movie.book.repository.SeatRepository;
 import com.movie.book.repository.ShowRepository;
 
 //import jakarta.transaction.Transactional;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 @Service

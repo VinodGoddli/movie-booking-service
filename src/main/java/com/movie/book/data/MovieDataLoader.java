@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -17,14 +18,13 @@ import com.movie.book.entity.Theatre;
 import com.movie.book.repository.SeatRepository;
 import com.movie.book.repository.ShowRepository;
 
-import lombok.RequiredArgsConstructor;
-
 @Component
-@RequiredArgsConstructor
 public class MovieDataLoader implements CommandLineRunner {
 
-	private final ShowRepository showRepo;
-	private final SeatRepository seatRepo;
+	@Autowired
+	private ShowRepository showRepository;
+	@Autowired
+	private SeatRepository seatRepository;
 
 	@Override
 	public void run(String... args) {
@@ -53,7 +53,7 @@ public class MovieDataLoader implements CommandLineRunner {
 										return show;
 				}))).collect(Collectors.toList());
 
-		showRepo.saveAll(shows);
+		showRepository.saveAll(shows);
 
 		shows.forEach(this::createSeatsForShow);
 
@@ -71,7 +71,7 @@ public class MovieDataLoader implements CommandLineRunner {
 			return seat;
 		})).collect(Collectors.toList());
 
-		seatRepo.saveAll(seats);
+		seatRepository.saveAll(seats);
 	}
 
 }
