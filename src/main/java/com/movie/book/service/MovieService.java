@@ -43,19 +43,22 @@ public class MovieService {
     /*
      * Booking movie
      */
-    //@Transactional(propagation = Propagation.REQUIRED,isolation = Isolation.READ_COMMITTED)
     @Transactional(propagation = Propagation.REQUIRED, isolation = Isolation.SERIALIZABLE)
     public Booking bookMovieTickets(Long showId, String user, List<String> seats) {
     	log.info("Movie booking started");
     	long startTime = System.currentTimeMillis();
+    	
+    	//use Redis cache to lock the seats based on user, showid and seats
+    	
         List<Seat> seatList = seatRepository.findByShowIdAndSeatNumberIn(showId, seats);
-
+       
 		for (Seat seat : seatList) {
 			if (seat.isBooked()) {
 				log.warn("Selected seat {} already booked",seat.getSeatNumber());
 				throw new SeatAlreadyBookedException("Selected Seat '"+seat.getSeatNumber()+"' already booked");
 			}
-			seat.setBooked(true);
+			
+			seat.setBooked(true); //add the locked seats to booking
 		}
 
         Booking booking = new Booking();
@@ -64,6 +67,7 @@ public class MovieService {
         booking.setShow(seatList.get(0).getShow());
        
         Booking bookingResponse = bookingRepository.save(booking);
+        //release the locked seats in Redis cache to allow another user to book it
         long duration = startTime-System.currentTimeMillis();
         log.info("Movie booking ended and took {} milliseconds to book it",duration);
         return bookingResponse;
