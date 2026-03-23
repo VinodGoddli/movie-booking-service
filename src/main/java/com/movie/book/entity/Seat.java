@@ -1,6 +1,7 @@
 package com.movie.book.entity;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
@@ -15,6 +16,6 @@ public class Seat {
     private String seatNumber;
     private boolean booked;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     private Show show;
 }
